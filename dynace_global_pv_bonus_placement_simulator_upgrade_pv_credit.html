@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynace Global | PV & Bonus Placement Simulator</title>
+<style>
+:root{--ink:#202b3b;--muted:#657286;--line:#e4e9f0;--bg:#f5f7fa;--wine:#843c32;--left:#2563a8;--leftbg:#eaf3ff;--right:#a04468;--rightbg:#fff0f5;--green:#247654}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,Arial,sans-serif}.wrap{max-width:1600px;margin:auto;padding:18px}
+h1{font-size:clamp(22px,3vw,32px);margin:0 0 5px}h2{font-size:18px;margin:0 0 10px}h3{font-size:14px;margin:0 0 7px}.muted,.hint{color:var(--muted);font-size:12px}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 7px 22px #1d34460a;margin-bottom:14px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+button,select,input{font:inherit}button{border:0;border-radius:9px;padding:10px 14px;font-weight:750;cursor:pointer}.primary{background:var(--wine);color:#fff}.secondary{background:#edf1f5;color:var(--ink)}.danger{background:#fff0ed;color:#963d2b}
+select,input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:9px;background:white;color:var(--ink)}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.field label{display:block;font-size:12px;font-weight:750;color:#48566a;margin-bottom:5px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.metric{border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}.metric span{display:block;color:var(--muted);font-size:11px}.metric b{display:block;font-size:19px;margin-top:3px;overflow-wrap:anywhere}.metric small{font-size:10px;color:var(--muted)}
+.bonusgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.bonus{border:1px solid var(--line);border-radius:11px;padding:11px}.bonus span{display:block;color:var(--muted);font-size:11px}.bonus strong{font-size:20px;color:var(--green)}
+.legend{display:flex;gap:8px 14px;flex-wrap:wrap;margin:10px 0}.legend span{display:flex;align-items:center;gap:5px;font-size:11px}.swatch{width:12px;height:12px;border-radius:3px;display:inline-block}
+.tree-scroll{height: min(72vh, 760px); min-height:360px; overflow:auto;background:#fafbfd;border:1px solid var(--line);border-radius:12px;padding:16px 10px;cursor:grab;scrollbar-gutter:stable;overscroll-behavior:contain;touch-action:none;user-select:none;-webkit-user-select:none}.tree-scroll.dragging{cursor:grabbing;scroll-behavior:auto}.tree-scroll.dragging *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}.tree-root{min-width:1020px;width:max-content;margin:auto;position:relative}.tree-connectors{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:0}.tree-node{position:relative}.tree-node{text-align:center;min-width:0}.node-card{width:150px;margin:auto;border:1.5px solid #cbd5e1;border-radius:10px;padding:8px 6px;background:white;box-shadow:0 4px 12px #26384c0a}.node-card.you{border:2px solid var(--wine);background:#fff9f6}.node-card.member{background:var(--member-bg,#edf3fb);border:2px solid var(--member-border,#6b7f9d);box-shadow:inset 5px 0 0 var(--member-border,#6b7f9d),0 4px 12px #26384c0a}.node-card.open{border:1px dashed #aeb9c7;background:#fff;color:#718096;cursor:pointer}.node-card.open:hover{outline:3px solid #c28a2c33}.node-card.you,.node-card.member{cursor:move;touch-action:none}.node-card.you:active,.node-card.member:active{cursor:grabbing}.node-role{font-size:9px;color:var(--muted);font-weight:850;text-transform:uppercase;letter-spacing:.04em}.node-name{font-size:12px;font-weight:850;overflow-wrap:anywhere}.node-sub{font-size:9px;color:var(--muted);margin:2px 0 5px}.pv-pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}.pv-pair div{padding:4px 2px;border-radius:5px;font-size:9px;font-weight:800}.pv-left{background:var(--leftbg);color:var(--left)}.pv-right{background:var(--rightbg);color:var(--right)}.pv-unpaired-left{background:#f0f6ff;color:#315f91;border:1px solid #d5e5f8}.pv-unpaired-right{background:#fff4f7;color:#91415f;border:1px solid #f4d8e2}.pv-source{cursor:pointer;transition:transform .12s,outline .12s}.pv-source:hover{outline:2px solid #7b8da5;transform:translateY(-1px)}.pv-source:focus{outline:2px solid #843c32;outline-offset:1px}.trace-table{width:100%;border-collapse:collapse;font-size:12px}.trace-table th,.trace-table td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left}.trace-table th:last-child,.trace-table td:last-child{text-align:right;font-variant-numeric:tabular-nums}.trace-total{display:flex;justify-content:space-between;padding:10px;background:#f5f7fa;border-radius:9px;margin-top:10px;font-weight:800}.pair-event{border:1px solid var(--line);border-radius:11px;padding:11px;margin:10px 0;background:#fff}.pair-event-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.pair-balances{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}.pair-balances div{background:#f5f7fa;border-radius:8px;padding:8px;min-width:0}.pair-balances span{display:block;font-size:10px;color:var(--muted)}.pair-balances b{display:block;font-size:14px;margin-top:3px;font-variant-numeric:tabular-nums}@media(max-width:460px){.pair-balances{grid-template-columns:1fr}}.bonus-source{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}.bonus-source:hover,.bonus-source:focus{outline:2px solid #7b8da5;outline-offset:2px;border-radius:3px}.equation{background:#f5f7fa;border:1px solid var(--line);border-radius:9px;padding:10px;margin:8px 0;font-size:13px;line-height:1.5}.equation strong{font-variant-numeric:tabular-nums}.trace-note{font-size:11px;color:var(--muted);margin-top:6px}.bonus-mini{margin-top:5px;padding-top:5px;border-top:1px solid #dce3eb;display:grid;grid-template-columns:1fr 1fr;gap:2px;font-size:8px;color:#536174}.bonus-mini b{color:#216d50;font-size:9px}
+.children{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative;padding-top:22px;margin-top:2px}.children:before,.children:after,.child:before{display:none}.child{position:relative;min-width:0}.side-label{font-size:9px;font-weight:850;text-transform:uppercase;margin-bottom:5px}.side-label.left{color:var(--left)}.side-label.right{color:var(--right)}
+.member-dialog{width:min(520px,calc(100vw - 24px));border:0;border-radius:17px;padding:20px;box-shadow:0 24px 80px #14203366}.member-dialog::backdrop{background:#14223599;backdrop-filter:blur(3px)}.dialog-head{display:flex;justify-content:space-between;align-items:center}.dialog-head button{font-size:20px;padding:5px 10px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.upline-table{width:100%;border-collapse:collapse;font-size:12px}.upline-table th,.upline-table td{text-align:left;border-bottom:1px solid var(--line);padding:8px 6px}.upline-table td:not(:first-child),.upline-table th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:800px){.controls{grid-template-columns:1fr 1fr}.metrics,.bonusgrid{grid-template-columns:1fr 1fr}.wrap{padding:10px}}
+@media(max-width:460px){.controls,.form-grid{grid-template-columns:1fr}.metrics,.bonusgrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body><main class="wrap">
+<div class="topbar"><div><h1>Dynace Global – PV & Bonus Placement Simulator</h1><div class="muted">Add members at placement points and watch the combined PV and bonus calculations update throughout the binary hierarchy.</div></div><button class="secondary" id="refresh">↻ Refresh hierarchy</button></div>
+<section class="panel">
+<div class="topbar"><div><h2 style="margin:0">Placement hierarchy</h2><div class="hint">Drag any card sideways or up/down to adjust its visual position without changing its placement. Drag the diagram background to pan. Click an Open Position to add a member, or an existing member to modify it.</div></div><div class="hint" id="memberCount">0 members added</div></div>
+<div class="legend" id="legend"><span>Member card colours identify the person who recruited them.</span></div>
+<div class="tree-scroll"><div class="tree-root" id="treeRoot"></div></div>
+</section>
+<dialog class="member-dialog" id="addDialog">
+ <form id="memberForm" novalidate>
+  <div class="dialog-head"><h2 id="dialogTitle">Add new member</h2><button class="secondary" id="closeDialog" type="button" aria-label="Close">×</button></div>
+  <div class="field" style="margin:12px 0 10px"><label for="newMemberName">New member name</label><input id="newMemberName" type="text" placeholder="Enter member name" maxlength="60" required></div>
+  <div class="form-grid">
+   <div class="field"><label for="newPackage">Membership package</label><select id="newPackage"><option>Basic</option><option>Premium</option><option>Elite</option><option>Platinum</option></select></div>
+   <div class="field"><label for="sponsor">Recruited by (sponsor)</label><select id="sponsor"></select></div>
+  </div>
+  <div class="field" id="placementField" style="margin-top:10px"><label for="placement">Choose an open placement point</label><select id="placement"></select><div class="hint" id="placementLockInfo" style="display:none">Placement is locked during a membership upgrade. The member remains in the existing position.</div></div>
+  <div class="field" id="upgradeHelperField" style="margin-top:10px;display:none"><label for="upgradeHelper">Who is helping with this upgrade?</label><select id="upgradeHelper"></select><div class="hint">The selected person receives the Key-in Bonus. Select the member if they are upgrading independently.</div></div>
+  <div class="hint" id="memberInfo" style="margin-top:8px" aria-live="polite"></div><div class="hint" style="font-size:11px;margin-top:6px">Simulator build: 30 Dec 2026 – upgrade-only package history</div>
+  <div class="actions"><button class="primary" id="confirmAdd" type="button">Add this member</button><button class="secondary" id="cancelAdd" type="button">Cancel</button></div>
+ </form>
+</dialog>
+<dialog class="member-dialog" id="packageDialog">
+ <div class="dialog-head"><h2>Change your membership package</h2><button class="secondary" id="closePackageDialog" type="button" aria-label="Close">×</button></div>
+ <div class="field" style="margin-top:14px"><label for="yourPackageChoice">Your membership package</label><select id="yourPackageChoice"><option>Basic</option><option>Premium</option><option>Elite</option><option>Platinum</option></select></div>
+ <div class="hint" id="packageRateInfo" style="margin-top:8px"></div>
+ <div class="actions"><button class="primary" id="saveYourPackage" type="button">Save package</button><button class="secondary" id="cancelPackage" type="button">Cancel</button></div>
+</dialog>
+<dialog class="member-dialog" id="pvTraceDialog">
+ <div class="dialog-head"><h2 id="pvTraceTitle">PV source details</h2><button class="secondary" id="closePvTrace" type="button" aria-label="Close">×</button></div>
+ <div class="hint" id="pvTraceIntro" style="margin:8px 0 12px"></div>
+ <div id="pvTraceContent"></div>
+ <div class="actions"><button class="secondary" id="closePvTraceBottom" type="button">Close</button></div>
+</dialog>
+<script>
+const packages={Basic:{pv:24,fee:58},Premium:{pv:72,fee:170},Elite:{pv:288,fee:665},Platinum:{pv:480,fee:1075}};
+const directRates={Basic:{Basic:25,Premium:25,Elite:30,Platinum:30},Premium:{Basic:30,Premium:30,Elite:35,Platinum:35},Elite:{Basic:35,Premium:35,Elite:40,Platinum:40},Platinum:{Basic:40,Premium:40,Elite:45,Platinum:45}};
+const pairingRates={Basic:20,Premium:25,Elite:30,Platinum:30};
+const keyRates={Basic:1,Premium:2,Elite:3,Platinum:5};
+const palette=[['#e8f1ff','#3168b5'],['#e7f6ed','#278354'],['#fff0df','#b76a18'],['#f4eaff','#8652ad'],['#ffe9ed','#b84c68'],['#e1f5f4','#218b88'],['#f5f0dc','#8a7626'],['#e9edff','#535fb0'],['#fcebdc','#a65d37'],['#e9f2e3','#668b3e']];
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c])),money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n),fmt=n=>Math.round(n).toLocaleString();
+let serial=1,members=[],colorBySponsor=new Map(),editingId=null;
+const pairingHistory=new Map();
+const sponsorBonusHistory=new Map();
+// PV is credited as dated events: the original package PV plus only the
+// incremental PV added by each later package upgrade.
+const memberPvHistory=new Map();
+function recordMemberPvEvent(member,type,fromPackage,toPackage,delta){
+ if(!memberPvHistory.has(member.id))memberPvHistory.set(member.id,[]);
+ memberPvHistory.get(member.id).push({
+  type,at:new Date().toLocaleString(),fromPackage,toPackage,
+  delta,memberId:member.id,memberName:member.name
+ });
+}
+function creditedPv(member){
+ const events=memberPvHistory.get(member.id)||[];
+ return events.length?events.reduce((sum,event)=>sum+event.delta,0):packages[member.pkg].pv;
+}
+function recordSponsorBonuses(member,sponsor){
+ const pv=packages[member.pkg].pv;
+ const keyRate=keyRates[sponsor.pkg];
+ const directRate=directRates[sponsor.pkg][member.pkg];
+ if(!sponsorBonusHistory.has(sponsor.id))sponsorBonusHistory.set(sponsor.id,[]);
+ sponsorBonusHistory.get(sponsor.id).push({
+  at:new Date().toLocaleString(),memberId:member.id,memberName:member.name,
+  memberPackage:member.pkg,pv,sponsorPackage:sponsor.pkg,
+  keyRate,keyBonus:pv*keyRate/100,
+  directRate,directBonus:pv*directRate/100
+ });
+}
+function recordUpgradeBonuses(member,helper,initialSponsor,fromPackage,toPackage,pvDelta){
+ const at=new Date().toLocaleString();
+ if(helper){
+  const keyRate=keyRates[helper.pkg];
+  if(!sponsorBonusHistory.has(helper.id))sponsorBonusHistory.set(helper.id,[]);
+  sponsorBonusHistory.get(helper.id).push({
+   at,memberId:member.id,memberName:member.name,memberPackage:toPackage,
+   pv:pvDelta,sponsorPackage:helper.pkg,keyRate,keyBonus:pvDelta*keyRate/100,
+   directRate:0,directBonus:0,eventType:'upgrade-key-in',fromPackage,toPackage,
+   recipientName:helper.name,recipientType:'upgrade helper'
+  });
+ }
+ if(initialSponsor){
+  const directRate=directRates[initialSponsor.pkg][toPackage];
+  if(!sponsorBonusHistory.has(initialSponsor.id))sponsorBonusHistory.set(initialSponsor.id,[]);
+  sponsorBonusHistory.get(initialSponsor.id).push({
+   at,memberId:member.id,memberName:member.name,memberPackage:toPackage,
+   pv:pvDelta,sponsorPackage:initialSponsor.pkg,keyRate:0,keyBonus:0,
+   directRate,directBonus:pvDelta*directRate/100,eventType:'upgrade-direct',
+   fromPackage,toPackage,recipientName:initialSponsor.name,recipientType:'initial recruiter'
+  });
+ }
+}
+function sponsorBonusTotals(node){
+ const entries=sponsorBonusHistory.get(node.id)||[];
+ return {
+  key:entries.reduce((sum,e)=>sum+e.keyBonus,0),
+  direct:entries.reduce((sum,e)=>sum+e.directBonus,0),
+  entries
+ };
+}
+const packageRank={Basic:1,Premium:2,Elite:3,Platinum:4};
+function addPackageHistory(node,from,to,pvDelta=0){
+ if(!pairingHistory.has(node.id))pairingHistory.set(node.id,[]);
+ pairingHistory.get(node.id).push({
+  type:'upgrade',from,to,pvDelta,at:new Date().toLocaleString(),
+  left:node.left,right:node.right
+ });
+}
+function setUpgradeOptions(select,current){
+ [...select.options].forEach(option=>{option.disabled=packageRank[option.value]<=packageRank[current];});
+ const next=[...select.options].find(o=>!o.disabled);
+ select.value=next?next.value:current;
+ select.disabled=!next;
+}
+function recordPairingCalculations(beforeBalances){
+ const afterNodes=allMembers(root);
+ afterNodes.forEach(node=>{
+  const before=beforeBalances.get(node.id)||{left:0,right:0};
+  const beforeMatched=Math.min(before.left,before.right);
+  const afterMatched=Math.min(node.left,node.right);
+  const matchedDelta=Math.max(0,afterMatched-beforeMatched);
+  if(matchedDelta<=0)return;
+  const rate=pairingRates[node.pkg];
+  const entry={
+   sequence:[...(pairingHistory.get(node.id)||[])].filter(x=>x.type!=='upgrade').length+1,
+   at:new Date().toLocaleString(),
+   memberCount:members.length,
+   left:node.left,right:node.right,
+   previousLeft:before.left,previousRight:before.right,
+   previousMatched:beforeMatched,matchedPV:matchedDelta,
+   rate,bonus:matchedDelta*rate/100,
+   package:node.pkg
+  };
+  if(!pairingHistory.has(node.id))pairingHistory.set(node.id,[]);
+  pairingHistory.get(node.id).push(entry);
+ });
+}
+function openSlot(level,parentId,side){return{id:'s'+serial++,kind:'open',name:'Open Position',level,parentId,side,left:0,right:0,children:null};}
+function makeMember(name,level,kind,parentId,side,pkg){return{id:'m'+serial++,kind,name,level,parentId,side,pkg,left:0,right:0,children:null};}
+function initialTree(){serial=1;members=[];colorBySponsor=new Map();const you=makeMember('You',0,'you',null,null,'Basic');you.children={left:openSlot(1,you.id,'left'),right:openSlot(1,you.id,'right')};return you;}
+let root;
+function find(node,id){if(!node)return null;if(node.id===id)return node;if(node.children){for(const s of ['left','right']){const r=find(node.children[s],id);if(r)return r;}}return null;}
+function allMembers(node=root,out=[]){if(node.kind!=='open')out.push(node);if(node.children){allMembers(node.children.left,out);allMembers(node.children.right,out);}return out;}
+function openSlots(node,list=[]){if(node.kind==='open'){list.push(node);return list;}if(node.children){openSlots(node.children.left,list);openSlots(node.children.right,list);}return list;}
+function sponsorColor(id){if(!colorBySponsor.has(id))colorBySponsor.set(id,palette[colorBySponsor.size%palette.length]);return colorBySponsor.get(id);}
+function ensureChildren(n){if(!n.children)n.children={left:openSlot(n.level+1,n.id,'left'),right:openSlot(n.level+1,n.id,'right')};}
+function allowedSlots(sponsor){const result=[];if(sponsor.children){openSlots(sponsor.children.left,result);openSlots(sponsor.children.right,result);}return result;}
+function isWithin(node,ancestorId){if(!node)return false;if(node.id===ancestorId)return true;return !!(node.children&&(isWithin(node.children.left,ancestorId)||isWithin(node.children.right,ancestorId)));}
+function refreshPlacementOptions(preferred=''){
+ const sponsor=find(root,$('sponsor').value)||root;
+ let slots=allowedSlots(sponsor);
+ let currentOption=null;
+ if(editingId){
+  const member=find(root,editingId);
+  if(member){
+   // Never offer a placement inside the member's own subtree.
+   slots=slots.filter(slot=>!isWithin(member,slot.parentId));
+   if(sponsor.id===member.sponsorId){
+    const parent=find(root,member.parentId);
+    if(parent){
+     const sideName=member.side==='left'?'Left':'Right';
+     currentOption={
+      id:'CURRENT',
+      kind:'open',
+      level:member.level,
+      parentId:parent.id,
+      side:member.side,
+      label:`Keep current position — ${sideName} of ${parent.name}`
+     };
+    }
+   }
+  }
+ }
+ const options=[];
+ if(currentOption) options.push(currentOption);
+ slots.forEach(slot=>{
+  const parent=find(root,slot.parentId);
+  options.push({
+   ...slot,
+   label:`Level ${slot.level} • ${slot.side.toUpperCase()} of ${parent?parent.name:'Unknown'}`
+  });
+ });
+ $('placement').innerHTML=options.length
+  ?options.map(slot=>`<option value="${slot.id}">${esc(slot.label||`Level ${slot.level} • ${slot.side.toUpperCase()}`)}</option>`).join('')
+  :'<option value="">No open positions in this sponsor’s downline</option>';
+
+ // When editing without changing recruiter, default to the occupied position.
+ // If recruiter has changed, select the first valid open position instead.
+ const defaultValue=preferred || (currentOption?'CURRENT':(options[0]?.id||''));
+ $('placement').value=options.some(slot=>slot.id===defaultValue)
+  ?defaultValue
+  :(options[0]?.id||'');
+}
+function recalc(){
+ const nodes=allMembers(root),byId=new Map(nodes.map(n=>[n.id,n]));
+ nodes.forEach(n=>{
+  n.left=0;n.right=0;
+  n.pvSources={left:[],right:[]};
+ });
+ // Existing team PV is not tied to a new member, so show it as a separate source.
+ root.left=0;
+ root.right=0;
+ // Each new member's package PV is credited to every placement upline.
+ // Keep a separate source entry on each upline and on the correct side.
+ members.forEach(m=>{
+  const placed=find(root,m.id);if(!placed)return;
+  const pv=creditedPv(placed);
+  const pvEvents=memberPvHistory.get(placed.id)||[];
+  let child=placed,parent=placed.parentId?byId.get(placed.parentId):null;
+  while(parent){
+   parent[child.side]+=pv;
+   parent.pvSources[child.side].push({
+    id:placed.id,name:placed.name,pkg:placed.pkg,pv,
+    pvEvents:pvEvents.map(e=>({...e})),
+    sourceType:'member',memberId:placed.id,placementSide:child.side
+   });
+   child=parent;
+   parent=parent.parentId?byId.get(parent.parentId):null;
+  }
+ });
+}
+function showPvSources(nodeId,side){
+ const node=find(root,nodeId);
+ if(!node||!['left','right'].includes(side))return;
+ const sources=(node.pvSources&&node.pvSources[side])||[];
+ const total=side==='left'?node.left:node.right;
+ $('pvTraceTitle').textContent=`${side.toUpperCase()} PV sources — ${node.name}`;
+ $('pvTraceIntro').textContent=`Level ${node.level}. This breakdown shows each member's original PV and any additional PV credited through package upgrades on this ${side.toUpperCase()} side of ${node.name}'s placement hierarchy.`;
+ if(!sources.length){
+  $('pvTraceContent').innerHTML='<div class="hint" style="padding:14px;border:1px dashed var(--line);border-radius:9px">No PV has been credited to this side yet.</div>';
+ }else{
+  const rows=sources.map(s=>{
+   const events=s.pvEvents||[];
+   const eventText=events.length?events.map(e=>e.type==='join'
+    ?`Joined ${esc(e.toPackage)}: +${fmt(e.delta)} PV`
+    :`Upgraded ${esc(e.fromPackage)} → ${esc(e.toPackage)}: +${fmt(e.delta)} PV`).join('<br>')
+    :`Current ${esc(s.pkg)} package PV`;
+   return `<tr><td><b>${esc(s.name)}</b><div class="hint">${eventText}</div></td><td>${s.sourceType==='existing'?'—':esc(s.pkg)}</td><td>${s.sourceType==='existing'?'—':s.placementSide.toUpperCase()}</td><td><b>${fmt(s.pv)} PV</b></td></tr>`;
+  }).join('');
+  $('pvTraceContent').innerHTML=`<div style="overflow:auto"><table class="trace-table"><thead><tr><th>PV source</th><th>Current package</th><th>Branch</th><th>Total credited</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+ }
+ $('pvTraceContent').insertAdjacentHTML('beforeend',`<div class="trace-total"><span>Total ${side.toUpperCase()} PV</span><span>${fmt(total)} PV</span></div>`);
+ $('pvTraceDialog').showModal();
+}
+function calculateUpline(n){
+ const bonus=sponsorBonusTotals(n);
+ const keyPv=bonus.entries.reduce((a,e)=>a+e.pv,0);
+ const matched=Math.min(n.left,n.right),key=bonus.key,direct=bonus.direct,pair=matched*pairingRates[n.pkg]/100;
+ return{key,direct,pair,total:key+direct+pair,matched,keyPv};
+}
+function showBonusCalculation(nodeId,type){
+ const node=find(root,nodeId);
+ if(!node||!['key','direct','pair','total'].includes(type))return;
+ const recruits=members.filter(m=>m.sponsorId===node.id);
+ const keyRate=keyRates[node.pkg],pairRate=pairingRates[node.pkg];
+ const bonusLedger=sponsorBonusTotals(node);
+ const bonusEntries=bonusLedger.entries;
+ const keyPv=bonusEntries.reduce((sum,e)=>sum+e.pv,0);
+ const directTotal=bonusLedger.direct;
+ const matched=Math.min(node.left,node.right);
+ const keyAmount=bonusLedger.key;
+ const history=pairingHistory.get(node.id)||[];
+ const recordedPairAmount=history.filter(h=>h.type!=='upgrade').reduce((sum,h)=>sum+h.bonus,0);
+ const pairAmount=history.some(h=>h.type!=='upgrade')?recordedPairAmount:matched*pairRate/100;
+ const moneyText=v=>money(v);
+ const rows=(arr,kind)=>arr.length?`<div style="overflow:auto"><table class="trace-table"><thead><tr><th>Member / date</th><th>Package PV</th><th>Rate at calculation</th><th>Bonus earned</th></tr></thead><tbody>${arr.map(e=>{
+  const recruited=find(root,e.memberId);
+  const rate=kind==='key'?e.keyRate:e.directRate;
+  const amount=kind==='key'?e.keyBonus:e.directBonus;
+  return `<tr><td><b>${esc(recruited?recruited.name:e.memberName)}</b><div class="trace-note">${e.eventType==='upgrade-key-in'?'Upgrade Key-in · ':e.eventType==='upgrade-direct'?'Upgrade Direct Sponsor · ':''}${esc(e.at)}</div></td><td>${fmt(e.pv)} PV</td><td>${rate}% <span class="trace-note">(${esc(e.sponsorPackage)})</span></td><td><b>${moneyText(amount)}</b></td></tr>`;
+ }).join('')}</tbody></table></div>`:'<div class="trace-note">No directly sponsored new members have been added yet.</div>';
+ let title='',body='';
+ if(type==='key'){
+  title=`Key-in Bonus — ${node.name}`;
+  body=`<div class="equation">New recruits earn Key-in Bonus for their recruiter. For an upgrade, the person who assists (or the upgrading member if self-assisted) receives Key-in Bonus on the PV difference. Each event retains the rate in effect at calculation time.</div>${rows(bonusEntries,'key')}<div class="trace-total"><span>Cumulative Key-in Bonus</span><span>${moneyText(bonusLedger.key)}</span></div>`;
+ }else if(type==='direct'){
+  title=`Direct Sponsor Bonus — ${node.name}`;
+  body=`<div class="equation">The initial recruiter receives Direct Sponsor Bonus when a recruit joins and on later upgrades. Upgrade Direct Sponsor Bonus is calculated only on the PV difference, using the recruit's new package and the initial recruiter's package/rate at that time.</div>${rows(bonusEntries,'direct')}<div class="trace-total"><span>Cumulative Direct Sponsor Bonus</span><span>${moneyText(directTotal)}</span></div>`;
+ }else if(type==='pair'){
+  title=`Pairing Bonus History — ${node.name}`;
+  const history=pairingHistory.get(node.id)||[];
+  const historyHtml=history.length?history.map((h,i)=>h.type==='upgrade'?`<section class="pair-event"><div class="pair-event-head"><b>Package upgrade</b><span class="hint">${esc(h.at)}</span></div><div class="equation">Membership package changed from <strong>${esc(h.from)}</strong> to <strong>${esc(h.to)}</strong>. The pairing rate for future pairing calculations is now <strong>${pairingRates[h.to]}%</strong>.</div><div class="pair-balances"><div><span>Left PV at upgrade</span><b>${fmt(h.left)} PV</b></div><div><span>Right PV at upgrade</span><b>${fmt(h.right)} PV</b></div><div><span>New pairing rate</span><b>${pairingRates[h.to]}%</b></div></div><div class="trace-note">Previously calculated pairing bonuses remain unchanged.</div></section>`:`<section class="pair-event">
+   <div class="pair-event-head"><b>Calculation ${h.sequence||i+1}</b><span class="hint">${esc(h.at||'')} · After ${h.memberCount} member${h.memberCount===1?'':'s'} added</span></div>
+   <div class="equation">New matched PV = ${fmt(h.matchedPV)} PV<br>Pairing Bonus = ${fmt(h.matchedPV)} PV × ${h.rate}% = <strong>${moneyText(h.bonus)}</strong></div>
+   <div class="pair-balances"><div><span>Left unpaired balance after calculation</span><b>${fmt(h.left-Math.min(h.left,h.right))} PV</b></div><div><span>Right unpaired balance after calculation</span><b>${fmt(h.right-Math.min(h.left,h.right))} PV</b></div><div><span>Total unpaired balance after calculation</span><b>${fmt((h.left-Math.min(h.left,h.right))+(h.right-Math.min(h.left,h.right)))} PV</b></div></div>
+   <div class="trace-note">This shows the PV remaining unmatched on each side after this pairing calculation. Previous balances: Left ${fmt(h.previousLeft)} PV, Right ${fmt(h.previousRight)} PV; previously matched ${fmt(h.previousMatched)} PV. This calculation added ${fmt(h.matchedPV)} PV to the matched balance.</div>
+  </section>`).join(''):'<div class="hint" style="padding:14px;border:1px dashed var(--line);border-radius:9px">No pairing bonus calculations have occurred yet. A calculation is recorded when a new member increases the matched PV on both sides.</div>';
+  body=`<div class="equation">Pairing rate for ${esc(node.name)} (${esc(node.pkg)} package): <strong>${pairRate}%</strong><br>Current left balance: ${fmt(node.left)} PV · Current right balance: ${fmt(node.right)} PV<br>Current matched PV: ${fmt(matched)} PV · Current cumulative pairing bonus: ${moneyText(pairAmount)}</div><h3>Calculation instances</h3>${historyHtml}<div class="trace-total"><span>Current cumulative Pairing Bonus</span><span>${moneyText(pairAmount)}</span></div><div class="trace-note">Each instance records the additional matched PV created by a new member, the bonus calculated for that increment, and the resulting Left/Right balances.</div>`;
+ }else{
+  const total=keyAmount+directTotal+pairAmount;
+  title=`Total Bonuses — ${node.name}`;
+  body=`<div class="equation">Total Bonuses = Key-in Bonus + Direct Sponsor Bonus + Pairing Bonus<br><strong>${moneyText(keyAmount)} + ${moneyText(directTotal)} + ${moneyText(pairAmount)} = ${moneyText(total)}</strong></div><div class="trace-total"><span>Key-in Bonus</span><span>${moneyText(keyAmount)}</span></div><div class="trace-total"><span>Direct Sponsor Bonus</span><span>${moneyText(directTotal)}</span></div><div class="trace-total"><span>Pairing Bonus</span><span>${moneyText(pairAmount)}</span></div><div class="trace-total"><span>Total Bonuses</span><span>${moneyText(total)}</span></div>`;
+ }
+ $('pvTraceTitle').textContent=title;
+ $('pvTraceIntro').textContent=`Bonus calculation for ${node.name} (Level ${node.level}), using the ${node.pkg} membership rates.`;
+ $('pvTraceContent').innerHTML=body;
+ $('pvTraceDialog').showModal();
+}
+const cardOffsets=Object.create(null);
+let activeVisualDrag=null;
+function renderNode(n){
+ const isOpen=n.kind==='open',col=n.kind==='member'?sponsorColor(n.sponsorId):null;
+ const role=isOpen?`Level ${n.level} • Open Position`:`Level ${n.level} • ${n.kind==='you'?'Your membership':'Member'}`;
+ const desc=isOpen?'Click to add member':n.kind==='you'?`${n.pkg} package`: `${n.pkg} • ${packages[n.pkg].pv} PV • Recruited by ${esc(n.sponsorName)}`;
+ const style=col?` style="--member-bg:${col[0]};--member-border:${col[1]}"`:'';
+ const matched=Math.min(n.left,n.right),unpairedLeft=n.left-matched,unpairedRight=n.right-matched;
+ const pv=`<div class="pv-pair"><div class="pv-left pv-source" data-pv-source="${n.id}" data-pv-side="left" role="button" tabindex="0" title="Click to see which new members contributed this Left PV">LEFT PV<br>${fmt(n.left)}<br><small>View sources ↗</small></div><div class="pv-right pv-source" data-pv-source="${n.id}" data-pv-side="right" role="button" tabindex="0" title="Click to see which new members contributed this Right PV">RIGHT PV<br>${fmt(n.right)}<br><small>View sources ↗</small></div><div class="pv-unpaired-left">LEFT UNPAIRED<br>${fmt(unpairedLeft)} PV</div><div class="pv-unpaired-right">RIGHT UNPAIRED<br>${fmt(unpairedRight)} PV</div></div>`;
+ const b=(n.kind==='you'||n.kind==='member')?calculateUpline(n):{key:0,direct:0,pair:0,total:0,matched:0,keyPv:0};
+ const bonuses=n.kind==='you'||n.kind==='member'?`<div class="bonus-mini"><span class="bonus-source" data-bonus-source="${n.id}" data-bonus-type="key" role="button" tabindex="0" title="View Key-in bonus calculation">Key-in <b>${money(b.key)}</b></span><span class="bonus-source" data-bonus-source="${n.id}" data-bonus-type="direct" role="button" tabindex="0" title="View Direct Sponsor bonus calculation">Direct <b>${money(b.direct)}</b></span><span class="bonus-source" data-bonus-source="${n.id}" data-bonus-type="pair" role="button" tabindex="0" title="View Pairing bonus calculation">Pairing <b>${money(b.pair)}</b></span><span class="bonus-source" data-bonus-source="${n.id}" data-bonus-type="total" role="button" tabindex="0" title="View total bonus calculation">Total <b>${money(b.total)}</b></span></div>`:'';
+ const actionAttr=isOpen?`data-slot="${n.id}"`:`data-node="${n.id}"`;
+ const branchStyle=` style="position:relative;z-index:${activeVisualDrag===n.id?20:1}"`;
+ const card=`<div class="node-card ${isOpen?'open':n.kind}"${style} ${actionAttr} role="button" tabindex="0" title="${isOpen?'Click to add a member here':n.kind==='member'?'Drag to reposition this card; click to modify':'Click to change your membership package; drag to reposition'}"><div class="node-role">${role}</div><div class="node-name">${esc(n.name)}</div><div class="node-sub">${desc}</div>${pv}${bonuses}</div>`;
+ if(!n.children)return `<div class="tree-node" data-tree-node="${n.id}"${branchStyle}>${card}</div>`;
+ return `<div class="tree-node" data-tree-node="${n.id}"${branchStyle}>${card}<div class="children">${['left','right'].map(side=>{const child=n.children[side],off=cardOffsets[child.id]||{x:0,y:0};return `<div class="child" data-branch="${child.id}" style="transform:translate(${off.x}px,${off.y}px);position:relative;z-index:${activeVisualDrag===child.id?20:1}"><div class="side-label ${side}">${side} ↓</div>${renderNode(child)}</div>`;}).join('')}</div></div>`;
+}
+function renderSummary(){
+ $('memberCount').textContent=`${members.length} member${members.length===1?'':'s'} added • ${fmt(members.reduce((a,m)=>a+packages[m.pkg].pv,0))} total new PV`;
+}
+function drawTreeConnectors(){
+ const host=$('treeRoot');
+ if(!host)return;
+ const old=host.querySelector('.tree-connectors');
+ if(old)old.remove();
+ const bounds=host.getBoundingClientRect();
+ const width=Math.max(host.scrollWidth,bounds.width,1);
+ const height=Math.max(host.scrollHeight,bounds.height,1);
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('class','tree-connectors');
+ svg.setAttribute('width',width);
+ svg.setAttribute('height',height);
+ svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+ const origin=host.getBoundingClientRect();
+ host.querySelectorAll('.tree-node[data-tree-node]').forEach(parent=>{
+  const parentCard=Array.from(parent.children).find(el=>el.classList?.contains('node-card'));
+  const childrenWrap=Array.from(parent.children).find(el=>el.classList?.contains('children'));
+  if(!parentCard||!childrenWrap)return;
+  const p=parentCard.getBoundingClientRect();
+  const sx=p.left+p.width/2-origin.left;
+  const sy=p.bottom-origin.top;
+  childrenWrap.querySelectorAll(':scope > .child > .tree-node[data-tree-node]').forEach(child=>{
+   const childCard=Array.from(child.children).find(el=>el.classList?.contains('node-card'));
+   if(!childCard)return;
+   const c=childCard.getBoundingClientRect();
+   const ex=c.left+c.width/2-origin.left;
+   const ey=c.top-origin.top;
+   const mid=sy+(ey-sy)*0.52;
+   const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+   path.setAttribute('d',`M ${sx} ${sy} C ${sx} ${mid}, ${ex} ${mid}, ${ex} ${ey}`);
+   path.setAttribute('fill','none');
+   path.setAttribute('stroke','#9aa8b8');
+   path.setAttribute('stroke-width','1.6');
+   path.setAttribute('stroke-linecap','round');
+   svg.appendChild(path);
+  });
+ });
+ host.insertBefore(svg,host.firstChild);
+}
+function render(){
+ const oldSponsor=$('sponsor').value,oldSlot=$('placement').value;
+ const nodes=allMembers(root);
+ $('sponsor').innerHTML=nodes.map(n=>`<option value="${n.id}">${n.name} — Level ${n.level}</option>`).join('');
+ $('sponsor').value=nodes.some(n=>n.id===oldSponsor)?oldSponsor:root.id;
+ refreshPlacementOptions(oldSlot);
+ $('treeRoot').innerHTML=renderNode(root);
+ drawTreeConnectors();
+ const groups=new Map();members.forEach(m=>{if(!groups.has(m.sponsorId))groups.set(m.sponsorId,{name:m.sponsorName,color:sponsorColor(m.sponsorId)});});
+ $('legend').innerHTML=groups.size?'<b>Placement card colours by recruiter:</b>'+Array.from(groups.values()).map(g=>`<span><i class="swatch" style="background:${g.color[0]};border:2px solid ${g.color[1]}"></i>${g.name}</span>`).join(''):'<span>Member card colours identify their recruiter.</span>';
+ renderSummary();
+}
+function openAdd(slotId=null){
+ editingId=null;
+ const slot=slotId?find(root,slotId):null;
+ if(slot){render();$('sponsor').value=slot.parentId;refreshPlacementOptions(slot.id);$('placement').value=slot.id;}
+ $('dialogTitle').textContent='Add new member';$('confirmAdd').textContent='Add this member';$('confirmAdd').disabled=false;
+ $('newMemberName').value='';$('newPackage').value='Basic';
+ $('memberInfo').textContent=`The member's level is determined by the recruiter. Placement determines the Left/Right PV path.`;
+ $('upgradeHelperField').style.display='none';
+ $('placement').disabled=false;$('placementLockInfo').style.display='none';
+ $('addDialog').showModal();
+}
+function syncUpgradePlacementLock(){
+ const member=editingId?find(root,editingId):null;
+ const upgrading=!!(member && packageRank[$('newPackage').value]>packageRank[member.pkg]);
+ $('placement').disabled=upgrading;
+ $('placementLockInfo').style.display=upgrading?'block':'none';
+ if(upgrading){
+  // An upgrade changes package/PV only; it never moves the member in the binary tree.
+  if(member){refreshPlacementOptions('CURRENT');$('placement').value='CURRENT';}
+ }
+}
+function openEdit(memberId){
+ const member=find(root,memberId);if(!member||member.kind==='you')return;
+ editingId=memberId;
+ const excluded=allMembers(root).filter(n=>n.id===member.id||isWithin(member,n.id)).map(n=>n.id);
+ const sponsors=allMembers(root).filter(n=>!excluded.includes(n.id));
+ $('sponsor').innerHTML=sponsors.map(n=>`<option value="${n.id}">${esc(n.name)} — Level ${n.level}</option>`).join('');
+ $('sponsor').value=member.sponsorId;
+ if($('sponsor').value!==member.sponsorId){const actualSponsor=find(root,member.sponsorId);if(actualSponsor){const opt=document.createElement('option');opt.value=actualSponsor.id;opt.textContent=`${actualSponsor.name} — Level ${actualSponsor.level}`;$('sponsor').appendChild(opt);$('sponsor').value=actualSponsor.id;}}
+ $('newMemberName').value=member.name;setUpgradeOptions($('newPackage'),member.pkg);
+  $('newPackage').value=member.pkg;
+ $('dialogTitle').textContent='Modify member';$('confirmAdd').textContent='Save changes';$('confirmAdd').disabled=false;
+ $('memberInfo').textContent='Update the member name, package, recruiter or placement. A member cannot be recruited by themselves or by someone in their own downline.';
+ const ancestors=[];let cursor=member;while(cursor&&cursor.parentId){cursor=find(root,cursor.parentId);if(cursor&&cursor.kind!=='open')ancestors.push(cursor);}
+ const helpers=[member,...ancestors];$('upgradeHelper').innerHTML=helpers.map(n=>`<option value="${n.id}">${esc(n.name)} — ${n.id===member.id?'Member (self)':`Upline · ${n.pkg}`}</option>`).join('');$('upgradeHelper').value=member.id;$('upgradeHelperField').style.display='block';
+ // The recruiter dropdown is already set to the member's current sponsor.
+ // Populate placement choices only after that selection, and default to the
+ // member's currently occupied branch.
+ refreshPlacementOptions('CURRENT');
+ syncUpgradePlacementLock();
+ $('addDialog').showModal();
+}
+function updateRecruiterLevels(){
+ // Derive each member's level from the recruiter relationship, never from
+ // the physical placement depth. Resolve recursively so the result does not
+ // depend on the order in which members were added or edited.
+ const byId=new Map(allMembers(root).map(n=>[n.id,n]));
+ const state=new Map();
+ function resolveLevel(id){
+   const node=byId.get(id);if(!node)return 0;
+   if(node.kind==='you'){node.level=0;return 0;}
+   if(state.get(id)==='visiting')throw new Error('A circular recruiter relationship was detected.');
+   if(state.get(id)==='done')return node.level;
+   state.set(id,'visiting');
+   const rec=members.find(x=>x.id===id),sponsor=rec&&byId.get(rec.sponsorId);
+   if(!sponsor)throw new Error(`The recruiter for ${node.name} could not be found.`);
+   node.level=resolveLevel(sponsor.id)+1;
+   state.set(id,'done');return node.level;
+ }
+ members.forEach(rec=>resolveLevel(rec.id));
+ // Open-position labels follow the physical parent card, not the sponsor chain.
+ function syncOpenLevels(node){
+   if(!node||!node.children)return;
+   for(const side of ['left','right']){
+     const child=node.children[side];
+     if(child.kind==='open')child.level=node.level+1;
+     else syncOpenLevels(child);
+   }
+ }
+ syncOpenLevels(root);
+}
+function addMember(){
+ try{
+  const beforeBalances=new Map(allMembers(root).map(n=>[n.id,{left:n.left,right:n.right}]));
+  const isNewMember=!editingId;
+  const sponsor=find(root,$('sponsor').value);
+  const name=$('newMemberName').value.trim();
+  const pkg=$('newPackage').value;
+  let oldPackage=null,upgradePvDelta=0,upgradeMember=null,upgradeHelper=null,initialRecruiter=null;
+  if(!name){alert('Enter the member name.');$('newMemberName').focus();return false;}
+  if(!sponsor){alert('Select a valid recruiter (sponsor).');return false;}
+  if(!packages[pkg]){alert('Select a valid membership package.');return false;}
+
+  if(editingId){
+   const m=find(root,editingId);
+   const rec=members.find(x=>x.id===editingId);
+   if(!m||!rec){alert('The member record could not be found. Close this window and reopen the member card.');return false;}
+   if(packageRank[pkg]<packageRank[m.pkg]){alert('Downgrades are not permitted. Members can only upgrade their package.');return false;}
+   if(packageRank[pkg]===packageRank[m.pkg]&&pkg!==m.pkg){alert('Select a higher membership package.');return false;}
+   oldPackage=m.pkg;upgradeMember=m;initialRecruiter=find(root,rec.sponsorId);
+   const packageUpgraded=packageRank[pkg]>packageRank[oldPackage];
+   upgradePvDelta=packageUpgraded?packages[pkg].pv-packages[oldPackage].pv:0;
+   if(sponsor.id===m.id||isWithin(m,sponsor.id)){alert('Choose a recruiter outside this member’s own downline.');return false;}
+
+   const placement=$('placement').value;
+   if(placement==='CURRENT'){
+    if(sponsor.id!==m.sponsorId){alert('Choose a new placement position under the new recruiter.');return false;}
+   }else{
+    const slot=find(root,placement);
+    const permitted=allowedSlots(sponsor).some(x=>x.id===placement);
+    if(!slot||slot.kind!=='open'||!permitted){alert('Choose an available placement point under the selected recruiter, or keep the current position.');return false;}
+    const oldParent=find(root,m.parentId);
+    const newParent=find(root,slot.parentId);
+    if(!oldParent||!newParent){alert('The selected placement could not be located. No changes were saved.');return false;}
+    // Validate first, then move the member into the selected open position.
+    oldParent.children[m.side]=openSlot(oldParent.level+1,oldParent.id,m.side);
+    newParent.children[slot.side]=m;
+    m.parentId=newParent.id;
+    m.side=slot.side;
+   }
+   m.name=name;
+   m.pkg=pkg;
+   m.sponsorId=sponsor.id;
+   m.sponsorName=sponsor.name;
+   rec.pkg=pkg;
+   rec.sponsorId=sponsor.id;
+   rec.sponsorName=sponsor.name;
+   updateRecruiterLevels();
+  }else{
+   const slot=find(root,$('placement').value);
+   if(!slot||slot.kind!=='open'||!allowedSlots(sponsor).some(x=>x.id===slot.id)){
+    alert('Choose an available placement point under the selected recruiter.');return false;
+   }
+   const parent=find(root,slot.parentId);
+   if(!parent){alert('The selected placement parent could not be found.');return false;}
+   const m=makeMember(name,sponsor.level+1,'member',parent.id,slot.side,pkg);
+   m.sponsorId=sponsor.id;
+   m.sponsorName=sponsor.name;
+   sponsorColor(sponsor.id);
+   parent.children[slot.side]=m;
+   members.push({id:m.id,pkg:m.pkg,sponsorId:m.sponsorId,sponsorName:m.sponsorName});
+   ensureChildren(m);
+  }
+
+  if(isNewMember){
+   const added=find(root,members[members.length-1].id);
+   if(added)recordMemberPvEvent(added,'join',null,added.pkg,packages[added.pkg].pv);
+  }else{
+   const changed=find(root,editingId);
+   if(changed&&upgradePvDelta>0){
+    recordMemberPvEvent(changed,'upgrade',oldPackage,pkg,upgradePvDelta);
+    addPackageHistory(changed,oldPackage,pkg,upgradePvDelta);
+    upgradeHelper=find(root,$('upgradeHelper').value)||changed;
+    if(!initialRecruiter)initialRecruiter=find(root,members.find(x=>x.id===changed.id)?.sponsorId);
+    recordUpgradeBonuses(changed,upgradeHelper,initialRecruiter,oldPackage,pkg,upgradePvDelta);
+   }
+  }
+  recalc();
+  if(isNewMember){
+   recordPairingCalculations(beforeBalances);
+   const added=find(root,members[members.length-1].id);
+   const actualSponsor=added?find(root,added.sponsorId):null;
+   if(added&&actualSponsor)recordSponsorBonuses(added,actualSponsor);
+  }else if(upgradePvDelta>0){
+   // An upgrade can create additional matched PV for one or more uplines.
+   recordPairingCalculations(beforeBalances);
+  }
+  $('addDialog').close();
+  editingId=null;
+  render();
+  return true;
+ }catch(err){
+  console.error('Unable to save member changes:',err);
+  $('memberInfo').textContent=`Save failed: ${err&&err.message?err.message:'An unexpected error occurred.'}`;
+  alert(`Unable to save changes: ${err&&err.message?err.message:'An unexpected error occurred.'}`);
+  return false;
+ }
+}
+function openYourPackage(){
+ setUpgradeOptions($('yourPackageChoice'),root.pkg);
+ $('yourPackageChoice').value=root.pkg;
+ $('packageRateInfo').textContent=`Pairing bonus: ${pairingRates[root.pkg]}% • Key-in bonus: ${keyRates[root.pkg]}%`;
+ $('packageDialog').showModal();
+}
+$('yourPackageChoice').addEventListener('change',()=>{const p=$('yourPackageChoice').value;$('packageRateInfo').textContent=`Pairing bonus: ${pairingRates[p]}% • Key-in bonus: ${keyRates[p]}%`;});
+$('saveYourPackage').addEventListener('click',()=>{const next=$('yourPackageChoice').value;if(packageRank[next]<=packageRank[root.pkg]){alert('Only package upgrades are permitted.');return;}const previous=root.pkg;root.pkg=next;addPackageHistory(root,previous,next,0);recalc();render();$('packageDialog').close();});
+$('closePackageDialog').addEventListener('click',()=>$('packageDialog').close());
+$('cancelPackage').addEventListener('click',()=>$('packageDialog').close());
+function reset(){editingId=null;pairingHistory.clear();sponsorBonusHistory.clear();memberPvHistory.clear();root=initialTree();recalc();render();}
+$('newPackage').addEventListener('change',()=>{if(editingId)syncUpgradePlacementLock();});
+$('sponsor').addEventListener('change',()=>{
+ if(editingId){
+  const member=find(root,editingId);
+  const sameSponsor=member && $('sponsor').value===member.sponsorId;
+  refreshPlacementOptions(sameSponsor?'CURRENT':'');
+  $('memberInfo').textContent=sameSponsor
+   ?'Current recruiter retained. The existing placement is selected automatically.'
+   :'Recruiter updated. Choose an available placement position under the new recruiter.';
+ }else refreshPlacementOptions();
+});
+function submitMemberForm(e){
+ if(e){e.preventDefault();e.stopPropagation();}
+ const button=$('confirmAdd');
+ if(button.disabled)return;
+ const wasEditing=!!editingId;
+ const label=wasEditing?'Save changes':'Add this member';
+ button.disabled=true;
+ button.textContent='Saving…';
+ $('memberInfo').textContent=wasEditing?'Saving member changes…':'Adding member…';
+ try{
+  const saved=addMember();
+  if(saved){
+   // addMember closes the dialog on success; force-close as a safeguard.
+   if($('addDialog').open) $('addDialog').close();
+   button.disabled=false;
+   button.textContent=label;
+  }else{
+   button.disabled=false;
+   button.textContent=label;
+  }
+ }catch(err){
+  console.error('Member save failed:',err);
+  $('memberInfo').textContent=`Save failed: ${err&&err.message?err.message:'Unexpected error'}`;
+  button.disabled=false;
+  button.textContent=label;
+ }
+}
+// Assign one direct handler. The button is type=button, so there is no
+// competing browser form-submit path or duplicate event registration.
+$('confirmAdd').onclick=submitMemberForm;
+$('memberForm').onsubmit=submitMemberForm;
+$('newMemberName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submitMemberForm(e);}};
+$('closeDialog').addEventListener('click',()=>$('addDialog').close());$('cancelAdd').addEventListener('click',()=>$('addDialog').close());
+$('refresh').addEventListener('click',reset);
+$('closePvTrace').addEventListener('click',()=>$('pvTraceDialog').close());
+$('closePvTraceBottom').addEventListener('click',()=>$('pvTraceDialog').close());
+
+let visualDrag=null;
+$('treeRoot').addEventListener('pointerdown',e=>{
+ const card=e.target.closest('.node-card.you,.node-card.member');
+ if(!card || e.button!==0 || e.target.closest('.pv-source,.bonus-source'))return;
+ const nodeWrapper=card.closest('.tree-node[data-tree-node]');
+ if(!nodeWrapper)return;
+ const id=nodeWrapper.dataset.treeNode;
+ const wrapper=card.closest('.child[data-branch]')||nodeWrapper;
+ const current=cardOffsets[id]||{x:0,y:0};
+ visualDrag={id,wrapper,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,baseX:current.x,baseY:current.y,moved:false};
+});
+window.addEventListener('pointermove',e=>{
+ if(!visualDrag || e.pointerId!==visualDrag.pointerId)return;
+ const dx=e.clientX-visualDrag.startX,dy=e.clientY-visualDrag.startY;
+ if(!visualDrag.moved && Math.hypot(dx,dy)<4)return;
+ visualDrag.moved=true;activeVisualDrag=visualDrag.id;
+ cardOffsets[visualDrag.id]={x:visualDrag.baseX+dx,y:visualDrag.baseY+dy};
+ visualDrag.wrapper.style.transform=`translate(${cardOffsets[visualDrag.id].x}px,${cardOffsets[visualDrag.id].y}px)`;
+ visualDrag.wrapper.style.zIndex='20';drawTreeConnectors();e.preventDefault();
+});
+window.addEventListener('pointerup',e=>{
+ if(!visualDrag || e.pointerId!==visualDrag.pointerId)return;
+ const moved=visualDrag.moved;visualDrag.wrapper.style.zIndex='1';drawTreeConnectors();
+ if(moved){$('treeRoot').dataset.suppressClick='1';setTimeout(()=>$('treeRoot').removeAttribute('data-suppress-click'),0);}
+ visualDrag=null;activeVisualDrag=null;
+});
+window.addEventListener('pointercancel',()=>{
+ if(visualDrag)visualDrag.wrapper.style.zIndex='1';
+ drawTreeConnectors();visualDrag=null;activeVisualDrag=null;
+});
+$('treeRoot').addEventListener('click',e=>{
+ if($('treeRoot').dataset.suppressClick==='1'){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();$('treeRoot').removeAttribute('data-suppress-click');}
+},true);
+
+$('treeRoot').addEventListener('click',e=>{
+ const bonus=e.target.closest('[data-bonus-source]');
+ if(bonus){e.stopPropagation();showBonusCalculation(bonus.dataset.bonusSource,bonus.dataset.bonusType);return;}
+ const source=e.target.closest('[data-pv-source]');
+ if(source){e.stopPropagation();showPvSources(source.dataset.pvSource,source.dataset.pvSide);return;}
+ const slot=e.target.closest('[data-slot]');if(slot){openAdd(slot.dataset.slot);return;}
+ const node=e.target.closest('[data-node]');if(node){const n=find(root,node.dataset.node);if(n&&n.kind==='member')openEdit(n.id);else if(n&&n.kind==='you')openYourPackage();}
+});
+$('treeRoot').addEventListener('keydown',e=>{
+ if(e.key!=='Enter'&&e.key!==' ')return;
+ const bonus=e.target.closest('[data-bonus-source]');
+ if(bonus){e.preventDefault();e.stopPropagation();showBonusCalculation(bonus.dataset.bonusSource,bonus.dataset.bonusType);return;}
+ const source=e.target.closest('[data-pv-source]');
+ if(source){e.preventDefault();e.stopPropagation();showPvSources(source.dataset.pvSource,source.dataset.pvSide);return;}
+ const slot=e.target.closest('[data-slot]');if(slot){e.preventDefault();openAdd(slot.dataset.slot);return;}
+ const node=e.target.closest('[data-node]');if(node){const n=find(root,node.dataset.node);if(n&&n.kind==='member'){e.preventDefault();openEdit(n.id);}}
+});
+$('treeRoot').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const slot=e.target.closest('[data-slot]');if(slot){e.preventDefault();openAdd(slot.dataset.slot);return;}const node=e.target.closest('[data-node]');if(node){const n=find(root,node.dataset.node);if(n&&(n.kind==='member'||n.kind==='you')){e.preventDefault();if(n.kind==='member')openEdit(n.id);else openYourPackage();}}}});
+root=initialTree();recalc();render();
+</script></main>
+<script>
+(() => {
+ const viewport=document.querySelector('.tree-scroll');
+ if(!viewport)return;
+ let active=false,moved=false,startX=0,startY=0,initialLeft=0,initialTop=0,pointerId=null;
+ viewport.addEventListener('pointerdown',e=>{
+  // Keep card dragging reserved for visual repositioning; drag the empty canvas to scroll.
+  if(e.target.closest('.node-card') || e.button===2)return;
+  active=true;moved=false;pointerId=e.pointerId;
+  startX=e.clientX;startY=e.clientY;
+  initialLeft=viewport.scrollLeft;initialTop=viewport.scrollTop;
+ });
+ window.addEventListener('pointermove',e=>{
+  if(!active || e.pointerId!==pointerId)return;
+  const dx=e.clientX-startX,dy=e.clientY-startY;
+  if(!moved&&Math.hypot(dx,dy)<4)return;
+  moved=true;viewport.classList.add('dragging');
+  viewport.scrollLeft=initialLeft-dx;
+  viewport.scrollTop=initialTop-dy;
+  e.preventDefault();
+ },{passive:false});
+ const stop= e=>{
+  if(!active || (e && e.pointerId!==undefined && e.pointerId!==pointerId))return;
+  active=false;pointerId=null;viewport.classList.remove('dragging');
+  if(moved){viewport.dataset.suppressClick='1';setTimeout(()=>{delete viewport.dataset.suppressClick;},0);}
+  moved=false;
+ };
+ window.addEventListener('pointerup',stop);
+ window.addEventListener('pointercancel',stop);
+ viewport.addEventListener('click',e=>{
+  if(viewport.dataset.suppressClick==='1'){
+   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+   delete viewport.dataset.suppressClick;
+  }
+ },true);
+})();
+</script>
+</body></html>
