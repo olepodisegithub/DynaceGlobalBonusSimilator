@@ -5,31 +5,35 @@
 <title>Dynace Global | PV & Bonus Placement Simulator</title>
 <style>
 :root{--ink:#202b3b;--muted:#657286;--line:#e4e9f0;--bg:#f5f7fa;--wine:#843c32;--left:#2563a8;--leftbg:#eaf3ff;--right:#a04468;--rightbg:#fff0f5;--green:#247654}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,Arial,sans-serif}.wrap{max-width:1600px;margin:auto;padding:18px}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,Arial,sans-serif}.wrap{height:100vh;height:100dvh;max-width:1600px;margin:auto;padding:18px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
 h1{font-size:clamp(22px,3vw,32px);margin:0 0 5px}h2{font-size:18px;margin:0 0 10px}h3{font-size:14px;margin:0 0 7px}.muted,.hint{color:var(--muted);font-size:12px}
 .panel{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 7px 22px #1d34460a;margin-bottom:14px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 button,select,input{font:inherit}button{border:0;border-radius:9px;padding:10px 14px;font-weight:750;cursor:pointer}.primary{background:var(--wine);color:#fff}.secondary{background:#edf1f5;color:var(--ink)}.danger{background:#fff0ed;color:#963d2b}
 select,input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:9px;background:white;color:var(--ink)}
 .controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.field label{display:block;font-size:12px;font-weight:750;color:#48566a;margin-bottom:5px}
-.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.metric{border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}.metric span{display:block;color:var(--muted);font-size:11px}.metric b{display:block;font-size:19px;margin-top:3px;overflow-wrap:anywhere}.metric small{font-size:10px;color:var(--muted)}
+.dashboard{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}.dashboard .panel{margin-bottom:0}.placement-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.detail-metric{border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0;background:#fbfcfe}.detail-metric span{display:block;color:var(--muted);font-size:10px;font-weight:700}.detail-metric b{display:block;font-size:20px;margin-top:3px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.detail-metric small{display:block;color:var(--muted);font-size:10px;margin-top:3px;line-height:1.35}.level-breakdown{grid-column:1/-1}.level-breakdown b{font-size:13px;line-height:1.6}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.metric{border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}.metric span{display:block;color:var(--muted);font-size:11px}.metric b{display:block;font-size:19px;margin-top:3px;overflow-wrap:anywhere}.metric small{font-size:10px;color:var(--muted)}
 .bonusgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.bonus{border:1px solid var(--line);border-radius:11px;padding:11px}.bonus span{display:block;color:var(--muted);font-size:11px}.bonus strong{font-size:20px;color:var(--green)}
 .legend{display:flex;gap:8px 14px;flex-wrap:wrap;margin:10px 0}.legend span{display:flex;align-items:center;gap:5px;font-size:11px}.swatch{width:12px;height:12px;border-radius:3px;display:inline-block}
-.tree-scroll{height: min(72vh, 760px); min-height:360px; overflow:auto;background:#fafbfd;border:1px solid var(--line);border-radius:12px;padding:16px 10px;cursor:grab;scrollbar-gutter:stable;overscroll-behavior:contain;touch-action:none;user-select:none;-webkit-user-select:none}.tree-scroll.dragging{cursor:grabbing;scroll-behavior:auto}.tree-scroll.dragging *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}.tree-root{min-width:1020px;width:max-content;margin:auto;position:relative}.tree-connectors{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:0}.tree-node{position:relative}.tree-node{text-align:center;min-width:0}.node-card{width:150px;margin:auto;border:1.5px solid #cbd5e1;border-radius:10px;padding:8px 6px;background:white;box-shadow:0 4px 12px #26384c0a}.node-card.you{border:2px solid var(--wine);background:#fff9f6}.node-card.member{background:var(--member-bg,#edf3fb);border:2px solid var(--member-border,#6b7f9d);box-shadow:inset 5px 0 0 var(--member-border,#6b7f9d),0 4px 12px #26384c0a}.node-card.open{border:1px dashed #aeb9c7;background:#fff;color:#718096;cursor:pointer}.node-card.open:hover{outline:3px solid #c28a2c33}.node-card.you,.node-card.member{cursor:move;touch-action:none}.node-card.you:active,.node-card.member:active{cursor:grabbing}.node-role{font-size:9px;color:var(--muted);font-weight:850;text-transform:uppercase;letter-spacing:.04em}.node-name{font-size:12px;font-weight:850;overflow-wrap:anywhere}.node-sub{font-size:9px;color:var(--muted);margin:2px 0 5px}.pv-pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}.pv-pair div{padding:4px 2px;border-radius:5px;font-size:9px;font-weight:800}.pv-left{background:var(--leftbg);color:var(--left)}.pv-right{background:var(--rightbg);color:var(--right)}.pv-unpaired-left{background:#f0f6ff;color:#315f91;border:1px solid #d5e5f8}.pv-unpaired-right{background:#fff4f7;color:#91415f;border:1px solid #f4d8e2}.pv-source{cursor:pointer;transition:transform .12s,outline .12s}.pv-source:hover{outline:2px solid #7b8da5;transform:translateY(-1px)}.pv-source:focus{outline:2px solid #843c32;outline-offset:1px}.trace-table{width:100%;border-collapse:collapse;font-size:12px}.trace-table th,.trace-table td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left}.trace-table th:last-child,.trace-table td:last-child{text-align:right;font-variant-numeric:tabular-nums}.trace-total{display:flex;justify-content:space-between;padding:10px;background:#f5f7fa;border-radius:9px;margin-top:10px;font-weight:800}.pair-event{border:1px solid var(--line);border-radius:11px;padding:11px;margin:10px 0;background:#fff}.pair-event-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.pair-balances{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}.pair-balances div{background:#f5f7fa;border-radius:8px;padding:8px;min-width:0}.pair-balances span{display:block;font-size:10px;color:var(--muted)}.pair-balances b{display:block;font-size:14px;margin-top:3px;font-variant-numeric:tabular-nums}@media(max-width:460px){.pair-balances{grid-template-columns:1fr}}.bonus-source{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}.bonus-source:hover,.bonus-source:focus{outline:2px solid #7b8da5;outline-offset:2px;border-radius:3px}.equation{background:#f5f7fa;border:1px solid var(--line);border-radius:9px;padding:10px;margin:8px 0;font-size:13px;line-height:1.5}.equation strong{font-variant-numeric:tabular-nums}.trace-note{font-size:11px;color:var(--muted);margin-top:6px}.bonus-mini{margin-top:5px;padding-top:5px;border-top:1px solid #dce3eb;display:grid;grid-template-columns:1fr 1fr;gap:2px;font-size:8px;color:#536174}.bonus-mini b{color:#216d50;font-size:9px}
+.tree-scroll{height:auto;min-height:360px;overflow-x:auto;overflow-y:visible;background:#fafbfd;border:1px solid var(--line);border-radius:12px;padding:16px 10px;cursor:grab;overscroll-behavior-x:contain;touch-action:pan-y;user-select:none;-webkit-user-select:none}.tree-scroll.dragging{cursor:grabbing;scroll-behavior:auto}.tree-scroll.dragging *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}.tree-root{min-width:1020px;width:max-content;margin:auto;position:relative}.tree-connectors{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:0}.tree-node{position:relative}.tree-node{text-align:center;min-width:0}.node-card{width:150px;margin:auto;border:1.5px solid #cbd5e1;border-radius:10px;padding:8px 6px;background:white;box-shadow:0 4px 12px #26384c0a}.node-card.you{border:2px solid var(--wine);background:#fff9f6}.node-card.member{background:var(--member-bg,#edf3fb);border:2px solid var(--member-border,#6b7f9d);box-shadow:inset 5px 0 0 var(--member-border,#6b7f9d),0 4px 12px #26384c0a}.node-card.open{border:1px dashed #aeb9c7;background:#fff;color:#718096;cursor:pointer}.node-card.open:hover{outline:3px solid #c28a2c33}.node-card.you,.node-card.member{cursor:move;touch-action:none}.node-card.you:active,.node-card.member:active{cursor:grabbing}.node-role{font-size:9px;color:var(--muted);font-weight:850;text-transform:uppercase;letter-spacing:.04em}.node-name{font-size:12px;font-weight:850;overflow-wrap:anywhere}.node-sub{font-size:9px;color:var(--muted);margin:2px 0 5px}.pv-pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}.pv-pair div{padding:4px 2px;border-radius:5px;font-size:9px;font-weight:800}.pv-left{background:var(--leftbg);color:var(--left)}.pv-right{background:var(--rightbg);color:var(--right)}.pv-unpaired-left{background:#f0f6ff;color:#315f91;border:1px solid #d5e5f8}.pv-unpaired-right{background:#fff4f7;color:#91415f;border:1px solid #f4d8e2}.pv-source{cursor:pointer;transition:transform .12s,outline .12s}.pv-source:hover{outline:2px solid #7b8da5;transform:translateY(-1px)}.pv-source:focus{outline:2px solid #843c32;outline-offset:1px}.trace-table{width:100%;border-collapse:collapse;font-size:12px}.trace-table th,.trace-table td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left}.pairing-history-table{table-layout:fixed;min-width:760px}.pairing-history-table th{font-size:9px;line-height:1.2;padding:6px 4px;white-space:normal;overflow-wrap:anywhere}.pairing-history-table td{font-size:11px;padding:7px 4px;vertical-align:top}.trace-table th:last-child,.trace-table td:last-child{text-align:right;font-variant-numeric:tabular-nums}.trace-total{display:flex;justify-content:space-between;padding:10px;background:#f5f7fa;border-radius:9px;margin-top:10px;font-weight:800}.pair-event{border:1px solid var(--line);border-radius:11px;padding:11px;margin:10px 0;background:#fff}.pair-event-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.pair-balances{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}.pair-balances div{background:#f5f7fa;border-radius:8px;padding:8px;min-width:0}.pair-balances span{display:block;font-size:10px;color:var(--muted)}.pair-balances b{display:block;font-size:14px;margin-top:3px;font-variant-numeric:tabular-nums}@media(max-width:460px){.pair-balances{grid-template-columns:1fr}}.bonus-source{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}.bonus-source:hover,.bonus-source:focus{outline:2px solid #7b8da5;outline-offset:2px;border-radius:3px}.equation{background:#f5f7fa;border:1px solid var(--line);border-radius:9px;padding:10px;margin:8px 0;font-size:13px;line-height:1.5}.equation strong{font-variant-numeric:tabular-nums}.trace-note{font-size:11px;color:var(--muted);margin-top:6px}.bonus-mini{margin-top:5px;padding-top:5px;border-top:1px solid #dce3eb;display:grid;grid-template-columns:1fr 1fr;gap:2px;font-size:8px;color:#536174}.bonus-mini b{color:#216d50;font-size:9px}
 .children{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative;padding-top:22px;margin-top:2px}.children:before,.children:after,.child:before{display:none}.child{position:relative;min-width:0}.side-label{font-size:9px;font-weight:850;text-transform:uppercase;margin-bottom:5px}.side-label.left{color:var(--left)}.side-label.right{color:var(--right)}
 .member-dialog{width:min(520px,calc(100vw - 24px));border:0;border-radius:17px;padding:20px;box-shadow:0 24px 80px #14203366}.member-dialog::backdrop{background:#14223599;backdrop-filter:blur(3px)}.dialog-head{display:flex;justify-content:space-between;align-items:center}.dialog-head button{font-size:20px;padding:5px 10px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .upline-table{width:100%;border-collapse:collapse;font-size:12px}.upline-table th,.upline-table td{text-align:left;border-bottom:1px solid var(--line);padding:8px 6px}.upline-table td:not(:first-child),.upline-table th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:1000px){.dashboard{grid-template-columns:minmax(0,1fr)}.dashboard .panel{margin-bottom:0}}
 @media(max-width:800px){.controls{grid-template-columns:1fr 1fr}.metrics,.bonusgrid{grid-template-columns:1fr 1fr}.wrap{padding:10px}}
 @media(max-width:460px){.controls,.form-grid{grid-template-columns:1fr}.metrics,.bonusgrid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body><main class="wrap">
 <div class="topbar"><div><h1>Dynace Global – PV & Bonus Placement Simulator</h1><div class="muted">Add members at placement points and watch the combined PV and bonus calculations update throughout the binary hierarchy.</div></div><button class="secondary" id="refresh">↻ Refresh hierarchy</button></div>
+<div class="dashboard">
+
 <section class="panel">
 <div class="topbar"><div><h2 style="margin:0">Placement hierarchy</h2><div class="hint">Drag any card sideways or up/down to adjust its visual position without changing its placement. Drag the diagram background to pan. Click an Open Position to add a member, or an existing member to modify it.</div></div><div class="hint" id="memberCount">0 members added</div></div>
 <div class="legend" id="legend"><span>Member card colours identify the person who recruited them.</span></div>
 <div class="tree-scroll"><div class="tree-root" id="treeRoot"></div></div>
 </section>
+</div>
 <dialog class="member-dialog" id="addDialog">
  <form id="memberForm" novalidate>
   <div class="dialog-head"><h2 id="dialogTitle">Add new member</h2><button class="secondary" id="closeDialog" type="button" aria-label="Close">×</button></div>
@@ -38,7 +42,7 @@ select,input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:9px;
    <div class="field"><label for="newPackage">Membership package</label><select id="newPackage"><option>Basic</option><option>Premium</option><option>Elite</option><option>Platinum</option></select></div>
    <div class="field"><label for="sponsor">Recruited by (sponsor)</label><select id="sponsor"></select></div>
   </div>
-  <div class="field" id="placementField" style="margin-top:10px"><label for="placement">Choose an open placement point</label><select id="placement"></select><div class="hint" id="placementLockInfo" style="display:none">Placement is locked during a membership upgrade. The member remains in the existing position.</div></div>
+  <div class="field" id="placementField" style="margin-top:10px"><label for="placement">Choose an open placement point</label><select id="placement"></select><div class="hint" id="placementLockInfo" style="display:none">Placement point cannot be changed when modifying an existing member. The member remains in the current position.</div></div>
   <div class="field" id="upgradeHelperField" style="margin-top:10px;display:none"><label for="upgradeHelper">Who is helping with this upgrade?</label><select id="upgradeHelper"></select><div class="hint">The selected person receives the Key-in Bonus. Select the member if they are upgrading independently.</div></div>
   <div class="hint" id="memberInfo" style="margin-top:8px" aria-live="polite"></div><div class="hint" style="font-size:11px;margin-top:6px">Simulator build: 30 Dec 2026 – upgrade-only package history</div>
   <div class="actions"><button class="primary" id="confirmAdd" type="button">Add this member</button><button class="secondary" id="cancelAdd" type="button">Cancel</button></div>
@@ -152,7 +156,14 @@ function recordPairingCalculations(beforeBalances){
    memberCount:members.length,
    left:node.left,right:node.right,
    previousLeft:before.left,previousRight:before.right,
-   previousMatched:beforeMatched,matchedPV:matchedDelta,
+   previousMatched:beforeMatched,
+   // Capture the full unpaired balances immediately before this new match is applied.
+   // The newly credited PV is already included in node.left/node.right at this point.
+   currentUnpairedLeft:Math.max(0,node.left-beforeMatched),
+   currentUnpairedRight:Math.max(0,node.right-beforeMatched),
+   matchedPV:matchedDelta,
+   remainingUnpairedLeft:Math.max(0,node.left-beforeMatched-matchedDelta),
+   remainingUnpairedRight:Math.max(0,node.right-beforeMatched-matchedDelta),
    rate,bonus:matchedDelta*rate/100,
    package:node.pkg
   };
@@ -304,13 +315,17 @@ function showBonusCalculation(nodeId,type){
  }else if(type==='pair'){
   title=`Pairing Bonus History — ${node.name}`;
   const history=pairingHistory.get(node.id)||[];
-  const historyHtml=history.length?history.map((h,i)=>h.type==='upgrade'?`<section class="pair-event"><div class="pair-event-head"><b>Package upgrade</b><span class="hint">${esc(h.at)}</span></div><div class="equation">Membership package changed from <strong>${esc(h.from)}</strong> to <strong>${esc(h.to)}</strong>. The pairing rate for future pairing calculations is now <strong>${pairingRates[h.to]}%</strong>.</div><div class="pair-balances"><div><span>Left PV at upgrade</span><b>${fmt(h.left)} PV</b></div><div><span>Right PV at upgrade</span><b>${fmt(h.right)} PV</b></div><div><span>New pairing rate</span><b>${pairingRates[h.to]}%</b></div></div><div class="trace-note">Previously calculated pairing bonuses remain unchanged.</div></section>`:`<section class="pair-event">
-   <div class="pair-event-head"><b>Calculation ${h.sequence||i+1}</b><span class="hint">${esc(h.at||'')} · After ${h.memberCount} member${h.memberCount===1?'':'s'} added</span></div>
-   <div class="equation">New matched PV = ${fmt(h.matchedPV)} PV<br>Pairing Bonus = ${fmt(h.matchedPV)} PV × ${h.rate}% = <strong>${moneyText(h.bonus)}</strong></div>
-   <div class="pair-balances"><div><span>Left unpaired balance after calculation</span><b>${fmt(h.left-Math.min(h.left,h.right))} PV</b></div><div><span>Right unpaired balance after calculation</span><b>${fmt(h.right-Math.min(h.left,h.right))} PV</b></div><div><span>Total unpaired balance after calculation</span><b>${fmt((h.left-Math.min(h.left,h.right))+(h.right-Math.min(h.left,h.right)))} PV</b></div></div>
-   <div class="trace-note">This shows the PV remaining unmatched on each side after this pairing calculation. Previous balances: Left ${fmt(h.previousLeft)} PV, Right ${fmt(h.previousRight)} PV; previously matched ${fmt(h.previousMatched)} PV. This calculation added ${fmt(h.matchedPV)} PV to the matched balance.</div>
-  </section>`).join(''):'<div class="hint" style="padding:14px;border:1px dashed var(--line);border-radius:9px">No pairing bonus calculations have occurred yet. A calculation is recorded when a new member increases the matched PV on both sides.</div>';
-  body=`<div class="equation">Pairing rate for ${esc(node.name)} (${esc(node.pkg)} package): <strong>${pairRate}%</strong><br>Current left balance: ${fmt(node.left)} PV · Current right balance: ${fmt(node.right)} PV<br>Current matched PV: ${fmt(matched)} PV · Current cumulative pairing bonus: ${moneyText(pairAmount)}</div><h3>Calculation instances</h3>${historyHtml}<div class="trace-total"><span>Current cumulative Pairing Bonus</span><span>${moneyText(pairAmount)}</span></div><div class="trace-note">Each instance records the additional matched PV created by a new member, the bonus calculated for that increment, and the resulting Left/Right balances.</div>`;
+  const calculations=history.filter(h=>h.type!=='upgrade');
+  const upgrades=history.filter(h=>h.type==='upgrade');
+  const historyHtml=calculations.length?`<div style="overflow:auto"><table class="trace-table pairing-history-table"><thead><tr><th>Calculation / Date</th><th>Current Unpaired Left</th><th>Current Unpaired Right</th><th>Paired PVs</th><th>Pairing Bonus Rate</th><th>Calculated Bonus</th><th>Remaining Unpaired Left</th><th>Remaining Unpaired Right</th></tr></thead><tbody>${calculations.map((h,i)=>{
+   const currentUnpairedLeft=h.currentUnpairedLeft??Math.max(0,h.previousLeft-Math.min(h.previousLeft,h.previousRight));
+   const currentUnpairedRight=h.currentUnpairedRight??Math.max(0,h.previousRight-Math.min(h.previousLeft,h.previousRight));
+   const remainingLeft=h.remainingUnpairedLeft??Math.max(0,h.left-Math.min(h.left,h.right));
+   const remainingRight=h.remainingUnpairedRight??Math.max(0,h.right-Math.min(h.left,h.right));
+   return `<tr><td><b>Calculation ${h.sequence||i+1}</b><div class="trace-note">${esc(h.at||'')}</div></td><td>${fmt(currentUnpairedLeft)} PV</td><td>${fmt(currentUnpairedRight)} PV</td><td><b>${fmt(h.matchedPV)} PV</b></td><td>${h.rate}%</td><td><b>${moneyText(h.bonus)}</b></td><td>${fmt(remainingLeft)} PV</td><td>${fmt(remainingRight)} PV</td></tr>`;
+  }).join('')}</tbody></table></div>`:'<div class="hint" style="padding:14px;border:1px dashed var(--line);border-radius:9px">No pairing bonus calculations have occurred yet. A calculation is recorded when a new member increases the matched PV on both sides.</div>';
+  const upgradeHtml=upgrades.length?`<h3>Membership package changes</h3>${upgrades.map(h=>`<section class="pair-event"><div class="pair-event-head"><b>${esc(h.from)} → ${esc(h.to)} upgrade</b><span class="hint">${esc(h.at)}</span></div><div class="trace-note">Future pairing calculations use the ${pairingRates[h.to]}% pairing rate. Previously calculated pairing bonuses remain unchanged.</div></section>`).join('')}`:'';
+  body=`<div class="equation">Pairing rate for ${esc(node.name)} (${esc(node.pkg)} package): <strong>${pairRate}%</strong><br>Current left balance: ${fmt(node.left)} PV · Current right balance: ${fmt(node.right)} PV<br>Current matched PV: ${fmt(matched)} PV · Current cumulative pairing bonus: ${moneyText(pairAmount)}</div><h3>Calculation history</h3>${historyHtml}${upgradeHtml}<div class="trace-total"><span>Current cumulative Pairing Bonus</span><span>${moneyText(pairAmount)}</span></div><div class="trace-note">Each row records the unpaired balances immediately before the calculation, the additional paired PV, the rate and bonus applied, and the unpaired balances remaining afterwards.</div>`;
  }else{
   const total=keyAmount+directTotal+pairAmount;
   title=`Total Bonuses — ${node.name}`;
@@ -338,8 +353,18 @@ function renderNode(n){
  if(!n.children)return `<div class="tree-node" data-tree-node="${n.id}"${branchStyle}>${card}</div>`;
  return `<div class="tree-node" data-tree-node="${n.id}"${branchStyle}>${card}<div class="children">${['left','right'].map(side=>{const child=n.children[side],off=cardOffsets[child.id]||{x:0,y:0};return `<div class="child" data-branch="${child.id}" style="transform:translate(${off.x}px,${off.y}px);position:relative;z-index:${activeVisualDrag===child.id?20:1}"><div class="side-label ${side}">${side} ↓</div>${renderNode(child)}</div>`;}).join('')}</div></div>`;
 }
+function countPlaced(node){
+ if(!node||node.kind==='open')return 0;
+ return 1+(node.children?countPlaced(node.children.left)+countPlaced(node.children.right):0);
+}
+function countMembersByLevel(node,counts={}){
+ if(!node||node.kind==='open')return counts;
+ counts[node.level]=(counts[node.level]||0)+1;
+ if(node.children){countMembersByLevel(node.children.left,counts);countMembersByLevel(node.children.right,counts);}
+ return counts;
+}
 function renderSummary(){
- $('memberCount').textContent=`${members.length} member${members.length===1?'':'s'} added • ${fmt(members.reduce((a,m)=>a+packages[m.pkg].pv,0))} total new PV`;
+ $('memberCount').textContent=`${members.length} member${members.length===1?'':'s'} added • ${fmt(members.reduce((a,m)=>a+creditedPv(find(root,m.id)||m),0))} total credited new PV`;
 }
 function drawTreeConnectors(){
  const host=$('treeRoot');
@@ -405,13 +430,12 @@ function openAdd(slotId=null){
 }
 function syncUpgradePlacementLock(){
  const member=editingId?find(root,editingId):null;
- const upgrading=!!(member && packageRank[$('newPackage').value]>packageRank[member.pkg]);
- $('placement').disabled=upgrading;
- $('placementLockInfo').style.display=upgrading?'block':'none';
- if(upgrading){
-  // An upgrade changes package/PV only; it never moves the member in the binary tree.
-  if(member){refreshPlacementOptions('CURRENT');$('placement').value='CURRENT';}
- }
+ const modifying=!!member;
+ // Existing members keep their current binary placement during every edit,
+ // whether the edit changes the name, recruiter, or membership package.
+ $('placement').disabled=modifying;
+ $('placementLockInfo').style.display=modifying?'block':'none';
+ if(modifying){refreshPlacementOptions('CURRENT');$('placement').value='CURRENT';}
 }
 function openEdit(memberId){
  const member=find(root,memberId);if(!member||member.kind==='you')return;
@@ -486,22 +510,7 @@ function addMember(){
    upgradePvDelta=packageUpgraded?packages[pkg].pv-packages[oldPackage].pv:0;
    if(sponsor.id===m.id||isWithin(m,sponsor.id)){alert('Choose a recruiter outside this member’s own downline.');return false;}
 
-   const placement=$('placement').value;
-   if(placement==='CURRENT'){
-    if(sponsor.id!==m.sponsorId){alert('Choose a new placement position under the new recruiter.');return false;}
-   }else{
-    const slot=find(root,placement);
-    const permitted=allowedSlots(sponsor).some(x=>x.id===placement);
-    if(!slot||slot.kind!=='open'||!permitted){alert('Choose an available placement point under the selected recruiter, or keep the current position.');return false;}
-    const oldParent=find(root,m.parentId);
-    const newParent=find(root,slot.parentId);
-    if(!oldParent||!newParent){alert('The selected placement could not be located. No changes were saved.');return false;}
-    // Validate first, then move the member into the selected open position.
-    oldParent.children[m.side]=openSlot(oldParent.level+1,oldParent.id,m.side);
-    newParent.children[slot.side]=m;
-    m.parentId=newParent.id;
-    m.side=slot.side;
-   }
+   // Placement is intentionally unchanged when modifying an existing member.
    m.name=name;
    m.pkg=pkg;
    m.sponsorId=sponsor.id;
@@ -679,11 +688,11 @@ root=initialTree();recalc();render();
  if(!viewport)return;
  let active=false,moved=false,startX=0,startY=0,initialLeft=0,initialTop=0,pointerId=null;
  viewport.addEventListener('pointerdown',e=>{
-  // Keep card dragging reserved for visual repositioning; drag the empty canvas to scroll.
+  // Keep card dragging reserved for visual repositioning; drag the empty canvas horizontally to pan the hierarchy.
   if(e.target.closest('.node-card') || e.button===2)return;
   active=true;moved=false;pointerId=e.pointerId;
   startX=e.clientX;startY=e.clientY;
-  initialLeft=viewport.scrollLeft;initialTop=viewport.scrollTop;
+  initialLeft=viewport.scrollLeft;initialTop=0;
  });
  window.addEventListener('pointermove',e=>{
   if(!active || e.pointerId!==pointerId)return;
@@ -691,7 +700,7 @@ root=initialTree();recalc();render();
   if(!moved&&Math.hypot(dx,dy)<4)return;
   moved=true;viewport.classList.add('dragging');
   viewport.scrollLeft=initialLeft-dx;
-  viewport.scrollTop=initialTop-dy;
+
   e.preventDefault();
  },{passive:false});
  const stop= e=>{
